@@ -1,0 +1,28 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_configure:
+	cmake -S desktop -B desktop/build -DCMAKE_BUILD_TYPE=Release
+
+override_dh_auto_build:
+	cargo build --release -p connect-daemon -p connect-mpris
+	cmake --build desktop/build -j$$(nproc)
+
+override_dh_auto_install:
+	install -Dm755 target/release/404-connectd debian/404-connect/usr/bin/404-connectd
+	install -Dm755 target/release/404-connect-mpris debian/404-connect/usr/bin/404-connect-mpris
+	install -Dm755 desktop/build/404-connect-ui debian/404-connect/usr/bin/404-connect-ui
+	install -Dm755 desktop/build/404-connect-tray debian/404-connect/usr/bin/404-connect-tray
+	install -Dm755 desktop/build/404-connect-send debian/404-connect/usr/bin/404-connect-send
+	install -Dm644 packaging/systemd/404-connectd.service debian/404-connect/usr/lib/systemd/user/404-connectd.service
+	install -Dm644 packaging/dbus/org._404OS.Connect.service debian/404-connect/usr/share/dbus-1/services/org._404OS.Connect.service
+	install -Dm755 kde/dolphin/404connect-send-to-device.desktop debian/404-connect/usr/share/kio/servicemenus/404connect-send-to-device.desktop
+	install -Dm644 packaging/desktop/404-connect.desktop debian/404-connect/usr/share/applications/404-connect.desktop
+	install -Dm644 packaging/desktop/404-connect-tray.desktop debian/404-connect/etc/xdg/autostart/404-connect-tray.desktop
+	mkdir -p debian/404-connect/usr/share/plasma/plasmoids/org._404OS.Connect
+	cp -r kde/plasma/plasmoid/org._404OS.Connect/* debian/404-connect/usr/share/plasma/plasmoids/org._404OS.Connect/
+
+override_dh_auto_test:
+	cargo test --workspace --no-fail-fast
+	QT_QPA_PLATFORM=offscreen ctest --test-dir desktop/build --output-on-failure

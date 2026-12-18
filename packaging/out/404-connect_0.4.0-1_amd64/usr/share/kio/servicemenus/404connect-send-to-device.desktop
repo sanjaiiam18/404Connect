@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Service
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
+MimeType=all/allfiles;inode/directory;
+Actions=sendTo404Device;
+X-KDE-Priority=TopLevel
+
+[Desktop Action sendTo404Device]
+Name=Send to Device (404 Connect)
+Icon=smartphone
+Exec=404-connect-send %F
+TryExec=404-connect-send

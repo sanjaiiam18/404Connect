@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org._404OS.Connect
+Exec=/usr/bin/env sh -c 'exec "${HOME}/.local/bin/404-connectd"'
+SystemdService=404-connectd.service

@@ -1,0 +1,26 @@
+[package]
+name = "connect-mpris"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "404-connect-mpris"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+zbus.workspace = true
+
+[dev-dependencies]
+connect-core.workspace = true
+connect-device.workspace = true
+connect-ipc.workspace = true
+connect-protocol.workspace = true
+connect-security.workspace = true
+tempfile.workspace = true
+uuid.workspace = true

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=404 Connect
+GenericName=Android Device Synchronization
+Comment=Manage paired Android devices, clipboard, file transfers, notifications, and media controls
+Exec=404-connect-ui
+Icon=smartphone
+Terminal=false
+Categories=Qt;KDE;Network;Utility;Settings;
+Keywords=android;phone;sync;clipboard;file transfer;404connect;
+StartupNotify=true

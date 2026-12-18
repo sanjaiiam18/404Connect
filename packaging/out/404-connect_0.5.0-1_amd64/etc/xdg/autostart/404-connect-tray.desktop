@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=404 Connect System Tray
+GenericName=404 Connect Tray Indicator
+Comment=KDE Plasma system tray indicator for 404 Connect
+Exec=404-connect-tray
+Icon=smartphone
+Terminal=false
+Categories=Qt;KDE;Network;Utility;
+X-GNOME-Autostart-enabled=true
+X-KDE-autostart-after=panel
+StartupNotify=false

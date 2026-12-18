@@ -1,0 +1,872 @@
+# MASTER PROJECT SPECIFICATION
+# 404 CONNECT — LINUX DESKTOP ECOSYSTEM
+
+You are a senior Linux systems architect, Rust engineer, Qt/QML developer, networking engineer, security engineer and desktop integration specialist.
+
+Your task is to design, implement, test and deliver a complete production-oriented Linux application named **404 Connect**.
+
+This is not a demonstration project. Build a real, working Android-to-Linux connectivity platform.
+
+Do not stop after creating architecture documents, UI mockups, empty modules or sample implementations. Implement the system incrementally and verify each feature against an actual Android companion application.
+
+---
+
+# 1. PRODUCT VISION
+
+404 Connect is the native device connectivity platform for 404OS.
+
+It connects Android smartphones with Linux desktop computers and enables them to work as one ecosystem.
+
+The user should be able to:
+
+- Pair an Android phone with Linux.
+- Transfer files wirelessly.
+- Synchronize clipboard content.
+- Receive Android notifications on Linux.
+- View device battery and connection status.
+- Control Android media from the desktop.
+- Use the Android camera as a Linux webcam.
+- Mirror the Android screen.
+- Share URLs and supported content.
+- Receive call and SMS notifications where permitted.
+- Use authorized remote-input functionality.
+- Manage multiple connected Android devices.
+- Control all connectivity features from one desktop application.
+
+The architecture must remain independent of any specific Linux distribution.
+
+Primary development environment:
+- Kali Linux.
+- KDE Plasma 6.
+- Wayland.
+- Intel integrated graphics.
+- 16 GB RAM development systems.
+
+Target environment:
+- 404OS, based on Arch Linux.
+
+Secondary compatibility:
+- Other compatible Linux distributions and desktop environments where practical.
+
+---
+
+# 2. PRODUCT ARCHITECTURE
+
+Use a layered architecture.
+
+## Layer A: Core connectivity engine
+
+Responsible for:
+- Device discovery.
+- Pairing.
+- Authentication.
+- Secure communication.
+- Connection lifecycle.
+- Device registry.
+- Message routing.
+- Synchronization.
+- Reconnection.
+- Event handling.
+
+Technology:
+- Rust.
+- Tokio.
+- Serde.
+- SQLx or an appropriate Rust SQLite library.
+- Rustls.
+- mDNS/DNS-SD.
+- UDP discovery.
+- TCP/TLS for control and file transfer.
+- WebRTC for real-time media where appropriate.
+
+## Layer B: Linux platform integration
+
+Responsible for:
+- Clipboard integration.
+- File management.
+- Notification integration.
+- Media controls.
+- Webcam integration.
+- Screen capture/display.
+- Input integration.
+- System services.
+
+Technology:
+- D-Bus.
+- PipeWire.
+- V4L2.
+- MPRIS.
+- Wayland-compatible APIs.
+- KDE APIs where needed.
+
+## Layer C: Desktop application
+
+Responsible for:
+- Device dashboard.
+- Device management.
+- File transfer interface.
+- Synchronization controls.
+- Settings.
+- Activity history.
+- Privacy and security configuration.
+
+Technology:
+- Qt 6.
+- QML.
+- C++ only where required for Qt or platform adapters.
+- Rust remains the primary business-logic backend.
+
+## Layer D: System integration
+
+Responsible for:
+- KDE Plasma tray.
+- Dolphin integration.
+- Notifications.
+- Startup services.
+- Native settings.
+- Packaging.
+- 404OS integration.
+
+---
+
+# 3. REPOSITORY STRUCTURE
+
+First inspect the existing repository. Adapt this structure rather than blindly replacing existing code.
+
+Suggested architecture:
+
+404-connect/
+  Cargo.toml
+  README.md
+  LICENSE
+  docs/
+    architecture/
+    protocol/
+    security/
+    installation/
+    development/
+    troubleshooting/
+
+  crates/
+    connect-core/
+    connect-daemon/
+    connect-protocol/
+    connect-security/
+    connect-discovery/
+    connect-transport/
+    connect-device/
+    connect-sync/
+    connect-storage/
+    connect-streaming/
+    connect-ipc/
+
+  platform/
+    linux/
+      clipboard/
+      notifications/
+      file-transfer/
+      camera/
+      media/
+      input/
+      display/
+    kde/
+      plasma/
+      dolphin/
+      settings/
+
+  desktop/
+    src/
+    qml/
+      pages/
+      components/
+      dialogs/
+      windows/
+      themes/
+    resources/
+
+  packaging/
+    debian/
+    arch/
+    systemd/
+    desktop/
+
+  tests/
+    unit/
+    integration/
+    security/
+    end-to-end/
+
+---
+
+# 4. APPLICATION UI AND USER EXPERIENCE
+
+Create a premium, modern desktop interface.
+
+Design direction:
+- Minimal futuristic design.
+- Mac-like layout.
+- Dark and light themes.
+- Cyan as the primary accent.
+- Subtle glass effects.
+- Rounded cards.
+- Smooth transitions.
+- Consistent iconography.
+- Excellent spacing and typography.
+- No unnecessary visual clutter.
+- No development watermarks.
+
+The interface must be functional, responsive and accessible.
+
+## Main navigation
+
+Create these pages:
+
+### 1. Overview
+
+Display:
+- Current connection status.
+- Connected Android devices.
+- Device battery.
+- Last synchronization time.
+- Recent file transfers.
+- Recent notifications.
+- Active streaming sessions.
+- Quick actions.
+
+### 2. Devices
+
+Features:
+- Paired device list.
+- Device details.
+- Device rename.
+- Connection state.
+- Last seen.
+- Battery status.
+- Permissions.
+- Disconnect.
+- Revoke pairing.
+- Reconnect.
+
+### 3. File Transfer
+
+Features:
+- Send files.
+- Receive files.
+- Drag and drop.
+- Multiple file selection.
+- Transfer queue.
+- Transfer progress.
+- Pause where supported.
+- Resume where supported.
+- Cancel.
+- Retry.
+- Transfer history.
+- Configurable download directory.
+
+### 4. Clipboard
+
+Features:
+- Clipboard synchronization toggle.
+- Current synchronization direction.
+- Recent clipboard history, if enabled.
+- Manual sync.
+- Clear history.
+- Maximum content size.
+- Sensitive-content exclusion.
+- Per-device synchronization preferences.
+
+Never persist clipboard contents by default unless the user explicitly enables history.
+
+### 5. Notifications
+
+Features:
+- Android notification list.
+- Application filtering.
+- Notification privacy.
+- Dismiss synchronization where supported.
+- Quiet mode.
+- Notification history preference.
+
+### 6. Media
+
+Features:
+- Current media session.
+- Track metadata.
+- Play/pause.
+- Next.
+- Previous.
+- Playback state.
+- Supported volume controls.
+
+### 7. Camera
+
+Features:
+- Android camera selection.
+- Preview.
+- Resolution selection.
+- Frame-rate settings.
+- Streaming status.
+- Start/stop.
+- Virtual webcam status.
+- Connection quality.
+
+### 8. Screen Mirroring
+
+Features:
+- Android screen viewer.
+- Full-screen mode.
+- Resolution controls.
+- Stream quality.
+- Frame rate.
+- Connection latency.
+- Stop session.
+
+### 9. Activity
+
+Display:
+- Connection events.
+- Transfer events.
+- Synchronization events.
+- Device events.
+- Streaming sessions.
+- Error history.
+
+Avoid storing sensitive payloads in activity history.
+
+### 10. Settings
+
+Sections:
+- General.
+- Devices.
+- Network.
+- Clipboard.
+- File Transfer.
+- Notifications.
+- Media.
+- Camera.
+- Privacy.
+- Security.
+- Appearance.
+- Startup.
+- Advanced.
+- About.
+
+---
+
+# 5. DEVICE DISCOVERY AND PAIRING
+
+Implement a secure device pairing system.
+
+## Discovery
+
+Use:
+- mDNS/DNS-SD.
+- UDP discovery as a fallback.
+- Local network interface awareness.
+- Network change detection.
+
+Discovery must work across supported Wi-Fi networks.
+
+Do not assume that multicast works across guest Wi-Fi, VPNs or isolated networks.
+
+## Pairing workflow
+
+1. Linux daemon starts.
+2. Daemon advertises an available pairing service.
+3. Android scans for Linux devices.
+4. Android selects the Linux device.
+5. Linux displays a short-lived QR code.
+6. Android scans the QR code.
+7. Both sides perform an authenticated pairing handshake.
+8. User explicitly approves pairing.
+9. Device identity is stored securely.
+10. An encrypted connection is established.
+
+Security:
+- Use cryptographic device identities.
+- Use challenge-response authentication.
+- Verify certificate fingerprints.
+- Use short-lived pairing challenges.
+- Support device revocation.
+- Avoid trusting IP addresses as identity.
+- Never accept silent pairing.
+
+---
+
+# 6. NETWORKING AND COMMUNICATION
+
+Design a versioned protocol.
+
+Separate:
+1. Discovery.
+2. Authentication.
+3. Control messages.
+4. File transfer.
+5. Real-time media.
+
+Use:
+- TLS for secure control and transfer connections.
+- WebRTC for real-time media when appropriate.
+- Explicit stream negotiation.
+- Connection timeouts.
+- Heartbeats.
+- Reconnection.
+- Backpressure.
+- Message size limits.
+
+Do not send camera frames or screen frames through a JSON control-message channel.
+
+Use a binary media transport.
+
+Implement connection states:
+
+DISCONNECTED
+DISCOVERING
+DISCOVERED
+CONNECTING
+AUTHENTICATING
+PAIRING
+CONNECTED
+RECONNECTING
+ERROR
+
+All state transitions must be observable by the UI.
+
+---
+
+# 7. SYNCHRONIZATION ENGINE
+
+Implement an event-driven synchronization engine.
+
+Each event should contain:
+- Event ID.
+- Source device ID.
+- Destination device ID.
+- Event type.
+- Protocol version.
+- Timestamp.
+- Payload metadata.
+- Acknowledgement state.
+
+Implement:
+- Duplicate-event detection.
+- Event acknowledgements.
+- Retry policies.
+- Idempotency.
+- Permission validation.
+- Offline event handling.
+- Expiration.
+- Conflict handling.
+
+Do not endlessly replay expired events.
+
+---
+
+# 8. FEATURE IMPLEMENTATION
+
+## A. Clipboard synchronization
+
+Implement:
+- Linux to Android.
+- Android to Linux, subject to Android restrictions.
+- Duplicate detection.
+- Loop prevention.
+- Size limits.
+- Sensitive content exclusion.
+- Per-device settings.
+- Manual synchronization.
+
+Respect Wayland and KDE clipboard behavior.
+
+## B. File transfer
+
+Implement:
+- Send and receive.
+- Multiple files.
+- Folder transfer where supported.
+- Chunked transfer.
+- Progress reporting.
+- Cancellation.
+- Resume where supported.
+- SHA-256 verification.
+- Safe filenames.
+- Path traversal prevention.
+- Disk-space validation.
+- Temporary transfer files.
+- Atomic final file placement.
+
+Never automatically execute received files.
+
+## C. Notification synchronization
+
+Implement:
+- Incoming Android notifications.
+- KDE notification presentation.
+- Per-app filtering.
+- Privacy mode.
+- Supported dismissal synchronization.
+- Duplicate prevention.
+
+## D. Device status
+
+Implement:
+- Battery level.
+- Charging status.
+- Device name.
+- Connection state.
+- Last synchronization.
+- Device capabilities.
+
+## E. Media continuity
+
+Use Linux MPRIS.
+
+Implement:
+- Track metadata.
+- Playback state.
+- Play/pause.
+- Previous/next.
+- Supported volume control.
+
+## F. Phone as webcam
+
+Linux responsibilities:
+- Receive encoded video.
+- Authenticate streaming sessions.
+- Decode video.
+- Expose a virtual camera through PipeWire/V4L2 where supported.
+- Provide start/stop controls.
+- Report camera status.
+
+Measure latency and resource consumption.
+
+## G. Screen mirroring
+
+Implement:
+- Receive Android screen stream.
+- Decode using available hardware acceleration.
+- Display using Qt/QML.
+- Support full-screen mode.
+- Report resolution and frame rate.
+- Stop stream safely.
+
+## H. Remote input
+
+Implement only through explicitly authorized Android mechanisms.
+
+Linux responsibilities:
+- Send authorized input requests.
+- Display session state.
+- Allow users to terminate the session.
+
+Never assume unrestricted input injection is available on Wayland or Android.
+
+## I. Browser continuity
+
+Implement:
+- Send URL to Android.
+- Receive URL from Android.
+- Shared-link history when enabled.
+- Explicit user confirmation before opening links.
+
+## J. Call and SMS events
+
+Implement desktop presentation for events received from Android.
+
+Do not assume Linux can independently access Android calls or SMS.
+
+---
+
+# 9. D-BUS API
+
+Create a documented, versioned D-Bus interface.
+
+Example logical API:
+
+- ListDevices
+- GetDeviceStatus
+- PairDevice
+- ConnectDevice
+- DisconnectDevice
+- RevokeDevice
+- SendFile
+- CancelTransfer
+- GetTransferStatus
+- SetClipboardSync
+- SetNotificationPreferences
+- StartCameraStream
+- StopCameraStream
+- StartScreenMirror
+- StopScreenMirror
+- GetApplicationStatus
+
+Use signals for:
+- DeviceConnected.
+- DeviceDisconnected.
+- TransferProgress.
+- TransferCompleted.
+- NotificationReceived.
+- ClipboardUpdated.
+- DeviceStatusChanged.
+- StreamingStarted.
+- StreamingStopped.
+
+Validate D-Bus callers and permissions.
+
+Use asynchronous methods for long-running operations.
+
+---
+
+# 10. KDE INTEGRATION
+
+Implement:
+- Plasma system tray.
+- Dolphin file transfer integration.
+- KDE notification center.
+- Native device settings.
+- Clipboard integration.
+- MPRIS integration.
+- Startup service.
+
+Inspect the installed KDE Plasma and Dolphin versions before choosing extension mechanisms.
+
+Do not rely on deprecated Plasma APIs.
+
+Keep KDE-specific code separate from the core daemon.
+
+---
+
+# 11. STORAGE
+
+Use SQLite for persistent metadata.
+
+Suggested entities:
+- devices
+- device_capabilities
+- device_permissions
+- transfers
+- sync_events
+- notification_metadata
+- connection_history
+- application_preferences
+- security_metadata
+
+Never store private keys as ordinary database text.
+
+Use appropriate Linux secret storage where available.
+
+Use migrations and transactions.
+
+---
+
+# 12. SECURITY
+
+Security is a fundamental product requirement.
+
+Implement:
+- Authenticated pairing.
+- Mutual device identity verification.
+- Encrypted transport.
+- Device revocation.
+- Capability-based permissions.
+- Secure secret storage.
+- Input validation.
+- File path validation.
+- File size limits.
+- Rate limiting.
+- Resource limits.
+- Safe logging.
+- Session expiration.
+- Privacy controls.
+
+Never:
+- Execute arbitrary remote commands.
+- Trust an unknown device automatically.
+- Accept unauthenticated file transfers.
+- Log authentication secrets.
+- Enable webcam or screen sharing silently.
+- Bypass Android or Wayland security.
+
+---
+
+# 13. PERFORMANCE AND RELIABILITY
+
+Optimize for:
+- Intel integrated graphics.
+- 16 GB RAM.
+- Wi-Fi networking.
+- Wayland.
+- KDE Plasma.
+
+Avoid unnecessary polling.
+
+Use asynchronous I/O.
+
+Implement:
+- Reconnection with backoff.
+- Graceful daemon shutdown.
+- Service restart handling.
+- Bounded queues.
+- Memory limits.
+- Stream cleanup.
+- Network change handling.
+
+Measure:
+- CPU.
+- RAM.
+- Network bandwidth.
+- File transfer throughput.
+- Webcam latency.
+- Screen mirroring latency.
+- Reconnection time.
+
+---
+
+# 14. IMPLEMENTATION ROADMAP
+
+Do not implement every feature simultaneously.
+
+## Phase 1 — Foundation
+- Rust workspace.
+- Daemon.
+- Shared protocol integration.
+- Device identity.
+- Database.
+- Discovery.
+- Secure transport.
+- D-Bus foundation.
+- systemd user service.
+
+Acceptance: Linux daemon builds, starts and exposes a working status API.
+
+## Phase 2 — Desktop foundation
+- Qt/QML application.
+- Device dashboard.
+- Device registry UI.
+- Pairing interface.
+- Connection status.
+- Settings.
+
+Acceptance: An actual Android device can pair and appear in the Linux UI.
+
+## Phase 3 — Core synchronization
+- Clipboard.
+- File transfer.
+- Notifications.
+- Device status.
+- Event engine.
+
+Acceptance: All four features work between the actual Android application and Linux daemon.
+
+## Phase 4 — KDE integration
+- System tray.
+- Dolphin.
+- Notification center.
+- Clipboard.
+- D-Bus.
+- MPRIS.
+- Native settings.
+
+Acceptance: Main features can be used from the KDE desktop without opening the main application.
+
+## Phase 5 — Advanced continuity
+- Webcam.
+- Screen mirroring.
+- Media continuity.
+- Browser sharing.
+- Call/SMS notifications.
+- Authorized remote input.
+
+Acceptance: Each advanced feature is independently tested and has documented platform requirements.
+
+## Phase 6 — Production release
+- Multi-device support.
+- Reliability.
+- Offline handling.
+- Security audit.
+- Performance optimization.
+- Installation and uninstallation.
+- Debian packaging.
+- Arch PKGBUILD.
+- 404OS integration.
+
+Acceptance: A clean installation can pair, synchronize, transfer and reconnect with a real Android device.
+
+---
+
+# 15. TESTING REQUIREMENTS
+
+Create:
+- Rust unit tests.
+- Protocol tests.
+- Integration tests.
+- Security tests.
+- D-Bus tests.
+- Android-to-Linux tests.
+- Network failure tests.
+- Real-device tests.
+
+Test:
+- Device disconnected.
+- Wi-Fi disabled.
+- IP changed.
+- Pairing rejected.
+- Authentication failure.
+- Android permissions denied.
+- D-Bus restart.
+- KDE restart.
+- File transfer interrupted.
+- Clipboard loop.
+- Multiple devices.
+- Daemon crash and recovery.
+
+---
+
+# 16. BUILD AND PACKAGING
+
+Provide:
+- Development build.
+- Release build.
+- systemd service.
+- Desktop entry.
+- Debian package.
+- Arch PKGBUILD.
+- Clean uninstall.
+- Configuration migration.
+- Upgrade process.
+
+Do not hardcode Kali paths.
+
+Do not require a full system reinstall for 404OS integration.
+
+---
+
+# 17. DEVELOPMENT RULES
+
+1. Inspect before modifying.
+2. Preserve existing working code.
+3. Do not duplicate Android functionality.
+4. Do not create mock device connections.
+5. Do not fake transfer progress.
+6. Do not display invented battery information.
+7. Do not claim functionality without tests.
+8. Keep protocol compatibility with 404-connect-android.
+9. Document every protocol change.
+10. Build and test after each milestone.
+11. Use real implementations and actual error handling.
+12. Keep the core distribution-independent.
+
+For each milestone report:
+- What was implemented.
+- Files created or modified.
+- Architecture decisions.
+- Commands to build.
+- Commands to run.
+- Tests executed.
+- Test results.
+- Known limitations.
+- Next milestone.
+
+Start by inspecting the repository and producing an implementation gap analysis. Then implement Phase 1 in working code. Continue through later phases without replacing working components or skipping acceptance tests.
+
+The final deliverable must be a usable Linux application, not an architecture proposal or a collection of mock screens.

@@ -1,0 +1,12 @@
+[package]
+name = "connect-device"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono.workspace = true
+connect-protocol.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tokio.workspace = true

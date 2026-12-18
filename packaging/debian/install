@@ -1,0 +1,11 @@
+target/release/404-connectd usr/bin/
+target/release/404-connect-mpris usr/bin/
+desktop/build/404-connect-ui usr/bin/
+desktop/build/404-connect-tray usr/bin/
+desktop/build/404-connect-send usr/bin/
+packaging/systemd/404-connectd.service usr/lib/systemd/user/
+packaging/dbus/org._404OS.Connect.service usr/share/dbus-1/services/
+kde/dolphin/404connect-send-to-device.desktop usr/share/kio/servicemenus/
+packaging/desktop/404-connect.desktop usr/share/applications/
+packaging/desktop/404-connect-tray.desktop etc/xdg/autostart/
+kde/plasma/plasmoid/org._404OS.Connect usr/share/plasma/plasmoids/

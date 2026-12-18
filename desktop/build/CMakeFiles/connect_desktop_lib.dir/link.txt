@@ -1,0 +1,2 @@
+/usr/bin/ar qc libconnect_desktop_lib.a CMakeFiles/connect_desktop_lib.dir/connect_desktop_lib_autogen/mocs_compilation.cpp.o CMakeFiles/connect_desktop_lib.dir/src/DbusClient.cpp.o CMakeFiles/connect_desktop_lib.dir/src/MainWindow.cpp.o CMakeFiles/connect_desktop_lib.dir/src/TrayApp.cpp.o CMakeFiles/connect_desktop_lib.dir/src/PathValidator.cpp.o
+/usr/bin/ranlib libconnect_desktop_lib.a

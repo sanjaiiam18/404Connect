@@ -1,0 +1,28 @@
+Start testing: Dec 18 11:11 IST
+----------------------------------------------------------
+1/1 Testing: DesktopUiTests
+1/1 Test: DesktopUiTests
+Command: "/home/chicken-curry/Documents/Projects/404Connect/desktop/build/test_desktop_ui"
+Directory: /home/chicken-curry/Documents/Projects/404Connect/desktop/build
+"DesktopUiTests" start time: Dec 18 11:11 IST
+Output:
+----------------------------------------------------------
+********* Start testing of DesktopUiTests *********
+Config: Using QtTest library 6.11.2, Qt 6.11.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 16.2.0), kali 2026.3
+PASS   : DesktopUiTests::initTestCase()
+PASS   : DesktopUiTests::navigation_switches_all_ten_pages_and_themes()
+PASS   : DesktopUiTests::tray_handles_unavailable_daemon_gracefully()
+PASS   : DesktopUiTests::path_validator_blocks_traversal_and_expands_folders()
+PASS   : DesktopUiTests::dbus_client_interacts_with_real_daemon_and_handles_stop()
+PASS   : DesktopUiTests::cleanupTestCase()
+Totals: 6 passed, 0 failed, 0 skipped, 0 blacklisted, 213ms
+********* Finished testing of DesktopUiTests *********
+<end of output>
+Test time =   0.31 sec
+----------------------------------------------------------
+Test Passed.
+"DesktopUiTests" end time: Dec 18 11:11 IST
+"DesktopUiTests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 18 11:11 IST

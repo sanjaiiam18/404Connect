@@ -1,0 +1,38 @@
+# 404 Connect Daemon Configuration Example
+# Install to: ~/.config/404-connect/config.toml
+
+# Optional display name (defaults to system hostname)
+# device_name = "404OS Workstation"
+
+# Device form factor: "desktop", "laptop", "phone", "tablet", "unknown"
+device_type = "desktop"
+
+# Network ports
+bind_ip = "0.0.0.0"
+tcp_port = 17161
+udp_port = 17160
+
+# Discovery transports
+enable_mdns = true
+enable_multicast = true
+discovery_interval_secs = 5
+discovery_ttl_secs = 30
+
+# Connection maintenance
+heartbeat_interval_secs = 15
+connection_timeout_secs = 10
+reconnect_interval_secs = 5
+
+# Independently toggleable capability plugins
+enabled_plugins = [
+    "clipboard",
+    "notifications",
+    "file_transfer",
+    "battery",
+    "media",
+    "browser",
+    "telephony",
+    "camera",
+    "screen_mirror",
+    "remote_input",
+]

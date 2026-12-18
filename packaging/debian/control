@@ -1,0 +1,16 @@
+Source: 404-connect
+Section: net
+Priority: optional
+Maintainer: 404OS Contributors <dev@404os.org>
+Build-Depends: debhelper-compat (= 13), cargo, rustc, cmake, g++, qt6-base-dev, pkg-config, libsqlite3-dev, libdbus-1-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/404OS/404Connect
+
+Package: 404-connect
+Architecture: amd64 arm64
+Depends: ${shlibs:Depends}, ${misc:Depends}, libqt6core6, libqt6dbus6, libqt6gui6, libqt6widgets6, libsqlite3-0, dbus
+Recommends: plasma-desktop, dolphin
+Description: 404 Connect Android-to-Linux synchronization ecosystem
+ Native synchronization daemon (404-connectd), MPRIS2 bridge (404-connect-mpris),
+ Plasma 6 system tray (404-connect-tray), Dolphin file sender (404-connect-send),
+ and Qt 6 settings UI (404-connect-ui) communicating over D-Bus and mTLS 1.3.

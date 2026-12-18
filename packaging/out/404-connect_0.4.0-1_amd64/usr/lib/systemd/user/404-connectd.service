@@ -1,0 +1,27 @@
+[Unit]
+Description=404 Connect Native Device Connectivity Daemon
+Documentation=https://github.com/404OS/404-connect
+After=network-online.target graphical-session.target dbus.socket
+Wants=network-online.target dbus.socket
+
+[Service]
+Type=notify
+ExecStart=%h/.local/bin/404-connectd
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+KillSignal=SIGTERM
+Environment=RUST_LOG=info
+
+# Hardening without requiring root privileges
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+RestrictRealtime=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=default.target

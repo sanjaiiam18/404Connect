@@ -1,0 +1,23 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "404OS Contributors"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Monitor paired Android devices, battery, clipboard sync, file transfers, and media via 404-connectd D-Bus",
+        "EnabledByDefault": true,
+        "Icon": "smartphone",
+        "Id": "org._404OS.Connect",
+        "License": "MIT",
+        "Name": "404 Connect",
+        "Version": "0.4.0"
+    },
+    "X-Plasma-API": "declarativeappletscript",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-MainScript": "ui/main.qml",
+    "X-Plasma-NotificationArea": "true",
+    "X-Plasma-NotificationAreaCategory": "Hardware"
+}

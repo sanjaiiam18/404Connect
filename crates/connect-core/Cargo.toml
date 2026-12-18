@@ -1,0 +1,31 @@
+[package]
+name = "connect-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+base64.workspace = true
+bytes.workspace = true
+chrono.workspace = true
+connect-device.workspace = true
+connect-discovery.workspace = true
+connect-protocol.workspace = true
+connect-security.workspace = true
+hex.workspace = true
+ring.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-rustls.workspace = true
+rustls.workspace = true
+rustls-pki-types.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+zbus.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
